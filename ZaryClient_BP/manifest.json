@@ -1,0 +1,49 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Zary Client BP",
+    "description": "Zary Client for Minecraft Bedrock",
+    "uuid": "7d4b3b7a-9f21-4a62-8b35-11c8a2d7e401",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "8e5c4c8b-af32-4b73-9c46-22d9b3e8f512",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.2.0"
+    },
+    {
+      "uuid": "6f3a2c1d-5e7b-4a90-8c12-3d4e5f607182",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
