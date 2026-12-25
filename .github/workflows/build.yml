@@ -5,30 +5,66 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Validate manifests
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Validate add-on manifests
         run: |
           python -m json.tool ZaryClient_BP/manifest.json >/dev/null
           python -m json.tool ZaryClient_RP/manifest.json >/dev/null
+
+      - name: Build Android APK
+        run: gradle assembleDebug --no-daemon
+
       - name: Package behavior pack
         run: |
           cd ZaryClient_BP
           zip -r ../ZaryClient_BP.mcpack .
           cd ..
+
       - name: Package resource pack
         run: |
           cd ZaryClient_RP
           zip -r ../ZaryClient_RP.mcpack .
           cd ..
+
       - name: Create add-on
         run: zip -j ZaryClient-Bedrock.mcaddon ZaryClient_BP.mcpack ZaryClient_RP.mcpack
-      - name: Upload artifact
+
+      - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
-          name: ZaryClient-Bedrock
+          name: Zary-Client-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload Bedrock add-on
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZaryClient-Bedrock-Addon
           path: ZaryClient-Bedrock.mcaddon
+          if-no-files-found: error
