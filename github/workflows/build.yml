@@ -1,0 +1,26 @@
+name: Build Zary Client
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build MCADDON
+        run: |
+          zip -r ZaryClient-Bedrock.mcaddon \
+            ZaryClient_BP ZaryClient_RP
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZaryClient-Bedrock
+          path: ZaryClient-Bedrock.mcaddon
